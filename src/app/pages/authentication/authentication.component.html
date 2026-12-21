@@ -1,0 +1,25 @@
+<div class="content ds-auth-screen">
+  <section class="ds-auth-aside" aria-label="О системе">
+    <div class="ds-auth-brand">
+      <!-- <span class="ds-auth-brand__mark">D</span> -->
+      <span><strong>ДОРСЕРВИС</strong><small>Платформа управления</small></span>
+    </div>
+    <div class="ds-auth-message">
+      <span class="ds-auth-kicker">ЕДИНОЕ РАБОЧЕЕ ПРОСТРАНСТВО</span>
+      <h1>Управляйте процессами.<br><em>Двигайтесь вперёд.</em></h1>
+      <p>Все ключевые инструменты и данные компании — в единой системе.</p>
+    </div>
+    <div class="ds-auth-aside__footer"><span></span> Надёжная среда для ежедневной работы</div>
+    <div class="ds-auth-orbit ds-auth-orbit--one"></div>
+    <div class="ds-auth-orbit ds-auth-orbit--two"></div>
+  </section>
+  <section class="ds-auth-main">
+    <div class="ds-auth-main__top"><span>ЛИЧНЫЙ КАБИНЕТ</span><span class="ds-auth-lock">● Защищённый вход</span></div>
+    <div class="ds-auth-card">
+      <app-form-authorization *ngIf="currentView === 'login'" (switch)="switchView($event)"></app-form-authorization>
+      <!-- <app-form-registration *ngIf="currentView === 'register'" (switch)="switchView($event)"></app-form-registration>
+      <app-form-recovery *ngIf="currentView === 'forgot'" (switch)="switchView($event)"></app-form-recovery> -->
+    </div>
+    <div class="ds-auth-main__footer">© ДОРСЕРВИС · Все права защищены</div>
+  </section>
+</div>

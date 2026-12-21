@@ -1,0 +1,114 @@
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="dashboard-topline">
+            <div class="title-section">
+                <span class="dashboard-eyebrow">КОММЕРЧЕСКИЙ РАЗДЕЛ</span>
+                <h2 class="dashboard-title">Контрагенты</h2>
+                <div class="menu-tabs">
+                    <button class="menu-tab" [ngClass]="{'active': selectedComponent === 'invoices'}"
+                        (click)="showComponent('invoices')">
+                        <span>Фактуры</span>
+                        <div class="tab-indicator"></div>
+                    </button>
+                    <button class="menu-tab" [ngClass]="{'active': selectedComponent === 'products'}"
+                        (click)="showComponent('products')">
+                        <span>Товары</span>
+                        <div class="tab-indicator"></div>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="financial-cards">
+                <div class="financial-card" *ngIf="invoicesService.totalInfo?.totalCount">
+                    <span class="metric-mark metric-count"></span>
+                    <div class="card-label">Всего записей</div>
+                    <div class="card-value count">{{invoicesService.totalInfo.totalCount}}</div>
+                </div>
+                <div class="financial-card" *ngIf="invoicesService.totalInfo?.totalIncomeSum">
+                    <span class="metric-mark metric-income"></span>
+                    <div class="card-label">Приход</div>
+                    <div class="card-value income">{{invoicesService.totalInfo.totalIncomeSum | number:'1.2-2'}}</div>
+                </div>
+                <div class="financial-card" *ngIf="invoicesService.totalInfo?.totalExpenseSum">
+                    <span class="metric-mark metric-expense"></span>
+                    <div class="card-label">Расход</div>
+                    <div class="card-value expense">{{invoicesService.totalInfo.totalExpenseSum | number:'1.2-2'}}</div>
+                </div>
+                <div class="financial-card" *ngIf="counterpartyData.partnerSaldoData?.totalSaldo">
+                    <span class="metric-mark metric-saldo"></span>
+                    <div class="card-label">Сальдо</div>
+                    <div class="card-value" [ngClass]="{
+                    'negative': counterpartyData.partnerSaldoData.totalSaldo < 0,
+                    'positive': counterpartyData.partnerSaldoData.totalSaldo >= 0
+                }">{{counterpartyData.partnerSaldoData.totalSaldo | number:'1.2-2'}}</div>
+                </div>
+            </div>
+
+            <div class="counterparty-profile" *ngIf="counterpartyData.fullName">
+                <div class="profile-card" [class.expanded]="showDetails">
+                    <div class="profile-heading">
+                        <div class="profile-avatar">{{counterpartyData.fullName?.charAt(0)}}</div>
+                        <div class="profile-details">
+                            <span class="profile-caption">ТЕКУЩАЯ КОМПАНИЯ</span>
+                            <h3 class="profile-name" [title]="counterpartyData.fullName">{{counterpartyData.fullName}}
+                            </h3>
+                            <span class="profile-tax">{{getTaxValue(counterpartyData.tax)}}</span>
+                        </div>
+                        <button class="profile-toggle" (click)="toggleDetails()" [attr.aria-expanded]="showDetails">
+                            {{showDetails ? 'Скрыть' : 'Реквизиты'}}
+                            <svg viewBox="0 0 24 24" [class.rotated]="showDetails">
+                                <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="profile-expanded" *ngIf="showDetails">
+                        <div class="details-heading">
+                            <span>Информация о компании</span>
+                            <span class="details-hint">Дополнительные данные</span>
+                        </div>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Сальдо</span>
+                                <span class="detail-value" [ngClass]="{
+                                    'negative': counterpartyData.partnerSaldoData.totalSaldo < 0,
+                                    'positive': counterpartyData.partnerSaldoData.totalSaldo >= 0
+                                }">{{counterpartyData.partnerSaldoData.totalSaldo | number:'1.2-2'}}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">ИНН</span>
+                                <span class="detail-value">{{counterpartyData.inn || '—'}}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Создатель</span>
+                                <span class="detail-value">{{counterpartyData.creatorName || '—'}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div>
+
+
+    <div *ngIf="selectedComponent === 'invoices'" style="    height: calc(100vh - 200px);">
+        <app-invoices [selectedComponent]="selectedComponent" [counterpartyId]="counterpartyId"
+            [counterpartyData]="counterpartyData" [columns]="columnsInvoices" [buttonConfigs]="getButtonConfigs()"
+            [totalInfoColumn]="totalInfoColumnInvoices" [endpoint]="'api/CommercialWork/DocInvoice'"
+            [modelForm]="['dateTime','number','productList.name','productList.quantity','productList.amount','productList.sumAmount','productList.measurementUnit', 'productList.productTarget', 'status']"></app-invoices>
+    </div>
+    <div *ngIf="selectedComponent === 'products'">
+        <app-products [counterpartyId]="counterpartyId" [selectedComponent]="selectedComponent" [columns]="columns"
+            [totalInfoColumn]="totalInfoColumn" [endpoint]="'api/CommercialWork/Product/Filter'"
+            [productsServ]="productsService"></app-products>
+    </div>
+
+
+</div>

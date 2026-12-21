@@ -1,0 +1,101 @@
+<button appButton [label]="label" (click)="createNewInvoice()" style="color: white;"></button>
+
+<ng-container *ngIf="selectedInvoice">
+    <app-dialog [(visible)]="dialogVisible" [modal]="true" [closable]="true" (onHide)="onDialogClose()">
+        <div class="form-container">
+            <div>
+
+                <form [formGroup]="invoiceForm" class="form-container">
+                    <div>
+
+
+                        <!-- Транспортное средство -->
+                        <div *ngIf="employeeType == 1">
+                            <label for="driverEmployeeId">Водитель</label>
+                            <app-custom-dropdown [options]="driverOptions" optionLabel="fullName" optionValue="id"
+                                [selected]="invoiceForm.get('driverEmployeeId')?.value"
+                                (selectedChange)="onVehicleChange($event)">
+                            </app-custom-dropdown>
+                            <small
+                                *ngIf="invoiceForm.get('driverEmployeeId')?.touched && invoiceForm.get('driverEmployeeId')?.invalid"
+                               >Это поле обязательно</small>
+                        </div>
+                        <div *ngIf="employeeType == 1 || 6">
+                            <label for="driverEmployeeId">Машина</label>
+                            <app-custom-dropdown [options]="ProductTargetOptions" optionLabel="name" optionValue="id"
+                                [selected]="invoiceForm.get('productTargetId')?.value"
+                                (selectedChange)="onProductTargetChange($event)">
+                            </app-custom-dropdown>
+                            <small
+                                *ngIf="invoiceForm.get('driverEmployeeId')?.touched && invoiceForm.get('driverEmployeeId')?.invalid"
+                               >Это поле обязательно</small>
+                        </div>
+
+
+                        <div *ngIf="employeeType == 2">
+                            <label for="driverEmployeeId">Сотрудник</label>
+                            <app-custom-dropdown [options]="driverOptions" optionLabel="fullName" optionValue="id"
+                                [selected]="invoiceForm.get('driverEmployeeId')?.value"
+                                (selectedChange)="onVehicleChange($event)">
+                            </app-custom-dropdown>
+                            <small
+                                *ngIf="invoiceForm.get('driverEmployeeId')?.touched && invoiceForm.get('driverEmployeeId')?.invalid"
+                               >Это поле обязательно</small>
+                        </div>
+
+                        <div>
+                            <label for="beginDateTime">Месяц</label>
+                            <select class="modern-select" formControlName="selectedMonth" (change)="onMonthYearChange()"
+                                name="month">
+                                <option *ngFor="let month of months" [value]="month.value">
+                                    {{ month.name }}
+                                </option>
+                            </select>
+                            <small
+                                *ngIf="invoiceForm.get('beginDateTime')?.touched && invoiceForm.get('beginDateTime')?.invalid"
+                               >Это поле обязательно</small>
+                        </div>
+                        <div>
+                            <label for="endDateTime">Дата</label>
+                            <input type="date" formControlName="selectedYear" (click)="showDatePickerWithMonth($event)"
+                                (focus)="showDatePickerWithMonth($event)" (change)="onMonthYearChange()" #dateInput>
+                            <!-- <select class="modern-select" formControlName="selectedYear" (change)="onMonthYearChange()"
+                                name="year">
+                                <option *ngFor="let year of years" [value]="year">
+                                    {{ year }}
+                                </option>
+                            </select> -->
+                            <small
+                                *ngIf="invoiceForm.get('endDateTime')?.touched && invoiceForm.get('endDateTime')?.invalid"
+                               >Это поле обязательно</small>
+                        </div>
+
+                        <div>
+                            <label for="amount">Сумма</label>
+                            <app-custom-input-number formControlName="amount" [min]="0">
+                            </app-custom-input-number>
+                            <small *ngIf="invoiceForm.get('amount')?.touched && invoiceForm.get('workDays')?.invalid"
+                               >Некорректное значение</small>
+                        </div>
+
+
+
+                    </div>
+                </form>
+
+            </div>
+            <app-dialog-footer>
+                <button appButton label="Сохранить" (click)="saveData()">
+                </button>
+
+                <button appButton label="Отмена" (click)="onDialogClose()">
+                </button>
+            </app-dialog-footer>
+        </div>
+    </app-dialog>
+</ng-container>
+
+<app-confirm-dialog></app-confirm-dialog>
+
+<app-unsaved-changes-dialog *ngIf=" showConfirmDialog" (confirmClose)="confirmCloseDialog()"
+    (cancelClose)="hideConfirmDialog()"></app-unsaved-changes-dialog>

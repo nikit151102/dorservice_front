@@ -1,0 +1,31 @@
+<div class="dropdown" [class.disabled]="disabled">
+    <div class="dropdown-toggle" (click)="toggleDropdown()">
+        {{ selectedLabel }}
+        <span class="arrow"></span>
+    </div>
+
+    <ul class="dropdown-menu" *ngIf="isOpen">
+        <li class="dropdown-search" (click)="$event.stopPropagation()">
+            <input
+                type="text"
+                class="dropdown-search-input"
+                placeholder="Поиск..."
+                [value]="searchText"
+                (input)="onSearchChange($event)"
+                aria-label="Поиск по списку"
+            />
+        </li>
+
+        <li
+            class="dropdown-option"
+            *ngFor="let option of filteredOptions"
+            (click)="selectOption(option)"
+        >
+            {{ option[optionLabel] }}
+        </li>
+
+        <li class="dropdown-empty" *ngIf="filteredOptions.length === 0">
+            Ничего не найдено
+        </li>
+    </ul>
+</div>

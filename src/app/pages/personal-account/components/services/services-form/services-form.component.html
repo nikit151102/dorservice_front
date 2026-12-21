@@ -1,0 +1,120 @@
+<button appButton label="Создать новую фактуру" (click)="createNewInvoice()"></button>
+
+<ng-container *ngIf="selectedInvoice">
+    <!-- Форма редактирования счета -->
+    <app-dialog [(visible)]="selectedInvoice" [modal]="true" [closable]="true" header="Редактирование счета-фактуры"
+        (onHide)="onDialogClose()">
+        <div class="form-container">
+            <div>
+                <div style="display: flex; gap: 15px;">
+                    <div style="display: flex; gap: 10px;">
+                        <div>
+                            <label for="number">Номер счета-фактуры</label>
+                            <input id="number" [(ngModel)]="selectedInvoice.number" appInputText [disabled]="!isEdit" />
+                        </div>
+                        <div>
+                            <label for="dateTime">Дата</label>
+                            <app-calendar id="dateTime" [(ngModel)]="selectedInvoice.dateTime" [showTime]="false"
+                                [disabled]="!isEdit"></app-calendar>
+                        </div>
+
+                        <!-- <div>
+                            <label for="stateNumberCar">Гос. номер автомобиля</label>
+                            <input id="stateNumberCar" [(ngModel)]="selectedInvoice.stateNumberCar" appInputText [disabled]="!isEdit" />
+                        </div> -->
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <div>
+                            <label for="type">Тип</label>
+                            <app-dropdown id="type" [(ngModel)]="type" [options]="types" optionLabel="label"
+                                optionValue="value" (onChange)="onTypeChange()" [disabled]="!isEdit">
+                            </app-dropdown>
+                        </div>
+
+                        <div *ngIf="type === 0">
+                            <label for="adjustmentType">Корректировка</label>
+                            <app-dropdown id="adjustmentType" [(ngModel)]="adjustmentType" [options]="adjustmentOptions"
+                                optionLabel="label" optionValue="value" (onChange)="onAdjustmentChange()"
+                                [disabled]="!isEdit">
+                            </app-dropdown>
+                        </div>
+
+                        <div>
+                            <label for="tax">Налог</label>
+                            <app-dropdown id="tax" [(ngModel)]="selectedInvoice.tax" [options]="taxes" optionLabel="label"
+                                [disabled]="!isEdit"></app-dropdown>
+                        </div>
+                        <div>
+                            <label for="checkPersonId">Проверяющий</label>
+                            <app-dropdown id="checkPersonId" [(ngModel)]="selectedInvoice.checkPersonId"
+                                [options]="checkers" optionLabel="fullName" optionValue="id" [disabled]="!isEdit">
+                            </app-dropdown>
+                        </div>
+                    </div>
+                </div>
+
+                <button *ngIf="(selectedInvoice.status == 0 || selectedInvoice.status == 3) && isEdit" appButton class="btn-edit" (click)="addProduct()" label="Добавить"></button>
+
+                <app-data-table [value]="selectedInvoice.productList">
+                    <ng-template appTemplate="header">
+                        <tr>
+                            <th style="width: 200px;">Наименование товара</th>
+                            <th style="width: 100px;">Количество</th>
+                            <th style="width: 150px;">Сумма</th>
+                            <th style="width: 180px;">Единица измерения</th>
+                            <th style="width: 200px;">Назначение товара</th>
+                            <th *ngIf="selectedInvoice.status == 0 || selectedInvoice.status == 3" style="width: 50px;"></th>
+                            
+                        </tr>
+                    </ng-template>
+                    <ng-template appTemplate="body" let-product let-i="rowIndex">
+                        <tr>
+                            <td style="width: 200px;"><input [(ngModel)]="product.name" appInputText [disabled]="!isEdit" /></td>
+                            <td style="width: 100px;"><app-input-number [(ngModel)]="product.quantity" [disabled]="!isEdit"></app-input-number></td>
+                            <td style="width: 150px;"><app-input-number [(ngModel)]="product.amount" [disabled]="!isEdit"></app-input-number></td>
+                            <td style="width: 180px;">
+                                <app-dropdown [options]="measurementUnits" optionLabel="name" optionValue="id"
+                                    [(ngModel)]="product.measurementUnitId" [disabled]="!isEdit">
+                                </app-dropdown>
+                            </td>
+                            <td style="width: 200px;">
+                                <app-dropdown [options]="productTargets" optionLabel="name" optionValue="id"
+                                    [(ngModel)]="product.productTargetId" [disabled]="!isEdit">
+                                </app-dropdown>
+                            </td>
+                            <td *ngIf="(selectedInvoice.status == 0 || selectedInvoice.status == 3) && isEdit" style="width: 50px;">
+                                <button appButton class="btn-delete" (click)="removeProduct(i)" label="Удалить"></button>
+                            </td>
+                            
+                        </tr>
+                    </ng-template>
+
+                    <ng-template appTemplate="footer">
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>{{calculatingAmount()}}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </ng-template>
+                </app-data-table>
+
+            </div>
+            <app-dialog-footer>
+                <button *ngIf="(selectedInvoice.status == 0 || selectedInvoice.status == 3) && isEdit" appButton
+                    label="Сохранить" (click)="saveInvoice()"></button>
+                <button *ngIf="(selectedInvoice.status == 0 || selectedInvoice.status == 3) && isEdit" appButton
+                    label="Отправить на проверку"
+                    (click)="sendingInvoice(selectedInvoice.id)"></button>
+
+                <button *ngIf="selectedInvoice.status != 0 && selectedInvoice.status != 3" appButton label="Закрыть"
+                    (click)="onDialogClose()"></button>
+            </app-dialog-footer>
+        </div>
+    </app-dialog>
+</ng-container>
+
+<app-confirm-dialog></app-confirm-dialog>

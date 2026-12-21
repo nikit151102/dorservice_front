@@ -1,0 +1,104 @@
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+app-reference-book {
+    flex-grow: 1;
+}
+
+
+
+.add-button {
+    background-color: #5c6bc0; 
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.add-button:hover {
+    background-color: #3f4e9f; 
+}
+
+
+.p-dialog .p-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.p-dialog .p-header {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333; 
+}
+
+.p-dialog .p-fluid {
+    padding: 20px;
+}
+
+.p-dialog .p-field {
+    margin-bottom: 16px;
+}
+
+.p-dialog .p-field label {
+    font-weight: 600;
+    color: #333; 
+}
+
+.p-inputtext {
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 100%;
+    margin-top: 6px;
+    transition: border-color 0.3s;
+    color: #101010;
+    background: #fff;
+}
+
+.p-inputtext:focus {
+    border-color: #5c6bc0;
+}
+
+.p-dropdown {
+    width: 100%;
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.p-dropdown:focus {
+    border-color: #5c6bc0; 
+}
+
+.p-button {
+    border-radius: 5px;
+    background-color: #5c6bc0;
+    color: white;
+}
+
+.p-button:focus,
+.p-button:active {
+    background-color: #3f4e9f;
+}
+
+.p-button:hover {
+    background-color: #3f4e9f; 
+}
+
+:host ::ng-deep .p-dialog{
+    color: #101010 !important;
+    background: #fff !important;
+}
+
+

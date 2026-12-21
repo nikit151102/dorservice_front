@@ -1,0 +1,226 @@
+<div style="display: flex; gap: 10px; margin-bottom: 10px;">
+  <ng-container *ngIf="!generalForm">
+    <app-invoices-form [invoiceId]="selectInvoiceId" [counterpartyName]="counterpartyData?.fullName"
+      [counterpartyId]="counterpartyId" [isEditInvoice]="isEditInvoice" [buttons]="getButtonSet()"
+      (buttonClicked)="handleButtonClick($event.button, $event.product)" [filters]="invoicesService.defaultFilters">
+    </app-invoices-form>
+
+  </ng-container>
+  <ng-container *ngIf="generalForm">
+    <general-form [data]="selectData"></general-form>
+
+  </ng-container>
+
+  <ng-container *ngIf="counterpartyId != '00000000-0000-0000-0000-000000000000' && this.currentRole == 1 || 7 ">
+    <button (click)="openPaymentModal()" class="modern-pay-button">
+      <span class="button-text">Оплатить</span>
+      <span class="button-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+  </ng-container>
+</div>
+
+<!-- Панель массовых действий -->
+<div class="bulk-actions-bar" *ngIf="selectedProducts.size > 0 && !isProcessingBulkAction">
+  <div class="bulk-actions-info">
+    Выбрано: {{ selectedProducts.size }} записей
+    <span class="status-badge" [ngClass]="getStatusClass(currentSelectionStatus)">{{ getStatusLabel(currentSelectionStatus) }}</span>
+  </div>
+  <div class="bulk-actions-buttons">
+    <ng-container *ngFor="let button of getButtonSet()">
+      <button *ngIf="button.bulkAction !== false && isButtonAvailableForStatus(button, currentSelectionStatus) && button.label != 'Изменить'" 
+              class="btn btn-bulk-action" 
+              [ngClass]="button.class"
+              (click)="executeBulkAction(button)"
+              [title]="button.titlePopUp">
+        {{ button.label }}
+      </button>
+    </ng-container>
+    <button class="btn btn-clear-selection" (click)="clearSelection()">Снять выделение</button>
+  </div>
+</div>
+
+<!-- Индикатор выполнения массовой операции -->
+<div class="bulk-actions-bar bulk-processing" *ngIf="isProcessingBulkAction">
+  <div class="bulk-actions-info">
+    <div class="processing-spinner"></div>
+    <span>Выполнение массовой операции...</span>
+  </div>
+  <div class="bulk-actions-buttons">
+    <button class="btn btn-clear-selection" disabled>Обработка...</button>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <div #tableContainer class="table-container" (scroll)="onScroll($event)"
+    [style.height]="'calc(100vh - ' + heightContainer + ')'">
+    <table class="invoice-table">
+      <thead>
+        <tr class="header-row">
+          <th style="width: 40px; padding: 7px 10px; position: relative;">
+            <ng-container *ngIf="selectedProducts.size > 0">
+         <input type="checkbox" 
+                   [checked]="isAllSelected()" 
+                   [indeterminate]="isIndeterminate()"
+                   (change)="toggleSelectAll($event)">
+            </ng-container>
+   
+          </th>
+          <ng-container *ngFor="let col of columns">
+            <th *ngIf="isColumnVisible(col)" [style.width]="col.width" style="padding: 7px 15px;">
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; width: 100%;">
+                {{ col.header }}
+                <app-search-filter-sort *ngIf="col.type == 'string'" [filterField]="col.field" [filterType]="1"
+                  (filterChange)="invoicesService.onFilterChange($event); scrollToTop()"
+                  (sortChange)="invoicesService.onSortChange($event);scrollToTop()" [isVisibleFilter]="col.isFilter">
+                </app-search-filter-sort>
+
+                <app-date-filter *ngIf="col.type == 'date'" [filterField]="col.field"
+                  (filterChange)="invoicesService.onFilterChange($event); scrollToTop()"
+                  (sortChange)="invoicesService.onSortChange($event); scrollToTop()">
+                </app-date-filter>
+
+                <app-number-filter *ngIf="col.type == 'number'" [filterField]="col.field"
+                  (filterChange)="invoicesService.onFilterChange($event); scrollToTop()"
+                  (sortChange)="invoicesService.onSortChange($event); scrollToTop()">
+                </app-number-filter>
+
+                <app-uuid-search-filter-sort *ngIf="col.type == 'uuid'" [apiEndpoint]="col.endpoint" [fieldNames]="''"
+                  [enam]="null" [Field]="col.field"
+                  (filterChange)="invoicesService.onFilterChange($event); scrollToTop()"
+                  (sortChange)="invoicesService.onSortChange($event); scrollToTop()">
+                </app-uuid-search-filter-sort>
+
+                <app-uuid-search-filter-sort *ngIf="col.type == 'enam'" [fieldNames]="'label'" [enam]="statuses"
+                  [Field]="col.field" [filterType]="1"
+                  (filterChange)="invoicesService.onFilterChange($event); scrollToTop()"
+                  (sortChange)="invoicesService.onSortChange($event); scrollToTop()">
+                </app-uuid-search-filter-sort>
+              </div>
+            </th>
+          </ng-container>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of invoices" class="invoice-row"
+          [class.selected-row]="selectedProducts.has(product.id)"
+          [class.disabled-row]="selectedProducts.size > 0 && getProductStatus(product) !== currentSelectionStatus && currentSelectionStatus !== null"
+          (dblclick)="isEditInvoice = false; getInvoiceById(product)">
+          <td style="width: 40px; padding: 7px 10px; position: relative;">
+            <input type="checkbox" 
+                   [checked]="selectedProducts.has(product.id)"
+                   [disabled]="isProcessingBulkAction || (selectedProducts.size > 0 && getProductStatus(product) !== currentSelectionStatus && currentSelectionStatus !== null)"
+                   (change)="toggleSelectionWithCheck($event, product)">
+          </td>
+          <ng-container *ngFor="let col of columns">
+            <td *ngIf="isColumnVisible(col) && col.type != 'actions'" class="invoice-cell"
+              (dblclick)="isEditInvoice = false; getInvoiceById(product)" (contextmenu)="onRightClick($event, product)"
+              [style.width]="col.width">
+              <ng-container
+                *ngIf="(col.field === 'dateTime' || col.field === 'date' || col.field === 'paymentDateTime'); else normalField">
+                <ng-container *ngIf="product['paymentDateTime'] && product['paymentDateTime'] != null">
+                  {{ product['paymentDateTime'] | date: 'dd-MM-yyyy' }}
+                </ng-container>
+                <ng-container *ngIf="!product['paymentDateTime'] || product['paymentDateTime'] == null">
+                  {{ product[col.field] | date: 'dd-MM-yyyy' }}
+                </ng-container>
+              </ng-container>
+              <ng-template #normalField>
+                <ng-container *ngIf="col.field === 'number'">
+                  {{product[col.field]}}
+                </ng-container>
+                <span *ngIf="col.field === 'invoiceStatus' || col.field === 'status'"
+                  [ngClass]="getStatusClass(product[col.field])" class="status-tag">
+                  {{ getStatusLabel(product[col.field]) }}
+                </span>
+                <span *ngIf="col.field === 'paymentType' ">
+                  {{ transform(product[col.field]) }}
+                </span>
+                <ng-container *ngIf="col.type == 'number'">
+                  {{formatingDataService.formatisNumber(product[col.field])}}
+                </ng-container>
+                <span
+                  *ngIf="col.type != 'number' && col.field !== 'number' && col.field !== 'invoiceStatus' && col.field !== 'status' && col.field !== 'paymentType'">
+                  {{ product[col.field] }}
+                </span>
+              </ng-template>
+            </td>
+            <ng-container *ngIf="col.type === 'actions'">
+              <td class="invoice-cell actions-cell">
+                <div class="dropdown">
+                  <button class="btn btn-dropdown" style="color: #101010;"
+                    (click)="toggleDropdown(product.id)">⋮</button>
+                  <div class="dropdown-menu" [ngClass]="{'show': dropdownVisible[product.id]}">
+                    <ng-container *ngFor="let button of getButtonSet()">
+                      <button class="btn btn-details"
+                        *ngIf="button.condition ? button.condition(product, idCurrentUser) : true"
+                        [ngClass]="button.class" (click)="handleButtonClick(button, product)"
+                        [title]="button.titlePopUp">
+                        {{ button.label }}
+                      </button>
+                    </ng-container>
+                  </div>
+                </div>
+              </td>
+            </ng-container>
+          </ng-container>
+        <tr>
+      </tbody>
+      <tfoot>
+        <tr class="footer-row">
+          <td style="width: 40px;"></td>
+          <ng-container *ngFor="let col of columns; let i = index">
+            <td *ngIf="isColumnVisible(col)" class="total-cell" [style.width]="col.width">
+              <ng-container *ngIf="getTotalValue(i) !== null; else emptyCell">
+                {{ formatingDataService.formatisNumber(getTotalValue(i)) }}
+              </ng-container>
+              <ng-template #emptyCell></ng-template>
+            </td>
+          </ng-container>
+          <td></td>
+          <td></td>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- Контекстное меню -->
+<div *ngIf="contextMenuVisible" class="context-menu" [style.top.px]="contextMenuY" [style.left.px]="contextMenuX">
+  <ng-container *ngFor="let button of getButtonSet()">
+    <button class="btn btn-details" *ngIf="button.condition ? button.condition(selectedProduct, idCurrentUser) : true"
+      [ngClass]="button.class" (click)="handleButtonClick(button, selectedProduct)" [title]="button.titlePopUp">
+      {{ button.label }}
+    </button>
+  </ng-container>
+</div>
+
+<app-invoice-payment [counterpartyId]="counterpartyId" [paymentType]="paymentType"
+  [filters]="invoicesService.filterStatic"></app-invoice-payment>
+<app-score-form [counterpartyId]="counterpartyId" [data]="dataSelectScope"></app-score-form>
+
+<!-- Попап для переключения статуса -->
+<div class="status-switch-popup" *ngIf="showStatusSwitchPopup" 
+     [style.top.px]="popupPosition.top" 
+     [style.left.px]="popupPosition.left">
+  <div class="popup-content">
+    <div class="popup-icon">⚠️</div>
+    <div class="popup-text">
+      <strong>Разные статусы записей</strong>
+      <p>Вы пытаетесь выбрать запись со статусом <strong>{{ getStatusLabel(pendingStatusValue) }}</strong>,<br>
+      но уже выбраны записи со статусом <strong>{{ getStatusLabel(currentSelectionStatus) }}</strong>.</p>
+      <p class="popup-hint">Массовые операции доступны только для записей с одинаковым статусом.</p>
+    </div>
+    <div class="popup-actions">
+      <button class="btn-switch" (click)="switchToNewStatus()">
+        Выбрать все {{ getStatusLabel(pendingStatusValue) }}
+      </button>
+      <button class="btn-cancel" (click)="cancelStatusSwitch()">
+        Отмена
+      </button>
+    </div>
+  </div>
+</div>

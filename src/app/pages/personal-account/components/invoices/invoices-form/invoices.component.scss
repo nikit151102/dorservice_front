@@ -1,0 +1,596 @@
+:host {
+    display: block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #2d3748;
+}
+
+/* Floating action button for create */
+.create-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background-color: #2d4354;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    height: 35px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2), 0 2px 4px -1px rgba(79, 70, 229, 0.12);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+        background-color: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -2px rgba(79, 70, 229, 0.15);
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    .icon {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.2s ease;
+    }
+
+    &:hover .icon {
+        transform: scale(1.1);
+    }
+}
+
+/* Modern dialog overlay with blur effect */
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dialog-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Glassmorphism dialog */
+.invoice-dialog {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    width: 90%;
+    max-width: 1200px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.dialog-header {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #2d4354 0%, #2d4354 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(90deg);
+    }
+
+    svg {
+        width: 24px;
+        height: 24px;
+        fill: white;
+    }
+}
+
+.dialog-content {
+    padding: 24px;
+    overflow-y: auto;
+    flex-grow: 1;
+    background-color: #f8fafc;
+}
+
+/* Modern form styling */
+.invoice-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #4a5568;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        background-color: white;
+        color: #101010;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+        &:focus {
+            border-color: #a5b4fc;
+            box-shadow: 0 0 0 3px rgba(199, 210, 254, 0.5);
+            outline: none;
+        }
+
+        &:disabled {
+            background-color: #f1f5f9;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+    }
+
+    textarea {
+        // min-height: 100px;
+    }
+}
+
+/* Toggle comment with smooth animation */
+.comment-group {
+    margin-top: 8px;
+
+    .toggle-comment {
+        color: #2d4354;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+    }
+
+    .comment-area {
+        overflow: hidden;
+        transition: all 0.3s ease;
+        // max-height: 0;
+        // opacity: 0;
+
+        &.visible {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            // min-height: 100px;
+            resize: vertical;
+        }
+    }
+}
+
+/* Floating add product button */
+.add-product-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2), 0 2px 4px -1px rgba(16, 185, 129, 0.12);
+    align-self: flex-start;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    svg {
+        width: 18px;
+        height: 18px;
+        transition: transform 0.2s ease;
+    }
+
+    &:hover svg {
+        transform: scale(1.1);
+    }
+}
+
+/* Modern table with hover effects */
+.products-table {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 20% 10% 15% 15% 15% 15% 10%;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    font-weight: 600;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.header-cell {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.table-body {
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Custom scrollbar */
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #cbd5e0;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #a0aec0;
+    }
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 20% 10% 15% 15% 15% 15% 10%;
+    border-bottom: 1px solid #edf2f7;
+    transition: all 0.2s ease;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:nth-child(even) {
+        background-color: #f8fafc;
+    }
+
+    &:hover {
+        background-color: #f1f5f9;
+        transform: translateX(2px);
+    }
+}
+
+.table-cell {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+
+    input,
+    select {
+        color: #101010;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        background-color: white;
+
+        &:focus {
+            border-color: #a5b4fc;
+            box-shadow: 0 0 0 2px rgba(199, 210, 254, 0.5);
+            outline: none;
+        }
+
+        &:disabled {
+            background-color: #f1f5f9;
+        }
+    }
+
+    input[type="number"] {
+        text-align: right;
+    }
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ef4444;
+
+    &:hover {
+        color: #a32222;
+        transform: scale(1.1);
+    }
+
+    svg {
+        width: 20px;
+        height: 20px;
+        fill: #ef4444;
+    }
+}
+
+.table-footer {
+    display: grid;
+    grid-template-columns: 20% 10% 15% 15% 15% 15% 10%;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    font-weight: 600;
+    padding: 14px 16px;
+}
+
+.footer-cell {
+    display: flex;
+    align-items: center;
+
+    &.total-amount {
+        justify-content: flex-end;
+        color: #1e40af;
+        font-size: 15px;
+    }
+}
+
+/* Dialog footer with gradient */
+.dialog-footer {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid #e2e8f0;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* Modern button styles */
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Button variants */
+.draft-btn {
+    background-color: #94a3b8;
+    color: white;
+
+    &:hover {
+        background-color: #64748b;
+    }
+}
+
+.save-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    }
+}
+
+.sign-btn {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    }
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    }
+}
+
+.edit-send-btn {
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+    }
+}
+
+.close-btn {
+    background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    }
+}
+
+.custom-btn {
+    background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+    color: white;
+
+    &:hover {
+        background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+    .products-table {
+        overflow-x: auto;
+    }
+
+    .table-header,
+    .table-row,
+    .table-footer {
+        grid-template-columns: repeat(6, 1fr);
+        min-width: 800px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .form-group {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .invoice-dialog {
+        width: 95%;
+        max-height: 95vh;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .dialog-content {
+        padding: 16px;
+    }
+
+    .action-buttons {
+        justify-content: center;
+    }
+
+    .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 14px 12px;
+        font-size: 13px;
+    }
+
+    .dialog-header h2 {
+        font-size: 18px;
+    }
+}
+
+/* Animation for dialog entrance */
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.dialog-overlay.active .invoice-dialog {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

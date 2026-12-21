@@ -1,0 +1,28 @@
+<div class="cash-menu-shell">
+    <button class="toggle-visibility-btn" type="button" (click)="toggleVisibility()" [ngClass]="{'checked': !isVisible}"
+        [attr.aria-label]="isVisible ? 'Свернуть меню' : 'Развернуть меню'">
+        <span class="custom-arrow" [class.rotated]="!isVisible"></span>
+    </button>
+
+    <nav class="cash-menu-panel" *ngIf="isVisible" aria-label="Разделы">
+        <div class="cash-menu-heading">
+            <!-- <span class="cash-menu-kicker">РАБОЧЕЕ ПРОСТРАНСТВО</span> -->
+            <span class="cash-menu-title">Разделы</span>
+        </div>
+
+        <ul class="cash-menu-list">
+            <li *ngFor="let item of items" (click)="hasAccess(item.access) && select(item)"
+                [class.disabled]="!hasAccess(item.access)" [class.selected]="item.name === selectedName"
+                [attr.aria-current]="item.name === selectedName ? 'page' : null">
+                <div class="cash-menu-item">
+                    <svg class="cash-menu-chevron" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="cash-menu-name" [title]="item.name">{{ item.name }}</span>
+                    <span class="cash-menu-dot"></span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</div>

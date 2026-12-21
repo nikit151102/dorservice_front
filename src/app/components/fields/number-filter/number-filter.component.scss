@@ -1,0 +1,217 @@
+.number-filter-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    // padding: 8px;
+    border-radius: 8px;
+    background: #f4f4f9e3;
+    position: relative;
+}
+
+.number-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.number-box input {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.number-box input:focus {
+    border-color: #305470;
+
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+}
+
+.filter-btn {
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+    transition: color 0.3s ease-in-out;
+}
+
+.filter-btn:hover {
+    color: #305470;
+}
+
+
+.filter-dropdown {
+    margin-top: 10px;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 300px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-dropdown label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    padding: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-radius: 5px;
+    color: #101010;
+}
+
+.filter-dropdown label:hover {
+    background-color: #e9ecef;
+}
+
+.number-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.number-container input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.number-container input[type="number"]:focus {
+    border-color: #305470;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+}
+
+.number-container span {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sort-btn {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease-in-out;
+    margin-left: 8px;
+    width: 100%;
+    display: flex;
+}
+
+.sort-btn:hover {
+    background: #30547036;
+    color: white;
+}
+
+
+.block{
+    padding-top: 17px;
+    padding-bottom: 4px;
+    border-bottom: solid 1px #d1d1d1;
+    font-size: 15px;
+}
+
+
+@media (max-width: 600px) {
+    .number-filter-sort {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .number-box input,
+    .number-container input[type="number"],
+    .sort-btn {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .filter-btn {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .filter-dropdown {
+        padding: 12px;
+    }
+
+    .filter-dropdown label {
+        padding: 10px;
+    }
+}
+
+
+.btn-reset {
+    background-color: #f0f0f0;
+    border: none;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-reset:hover {
+    background-color: #e0e0e0;
+}
+
+
+
+.btn-clear-filter {
+    padding: 5px;
+    background: transparent;
+    color: #1b506a;
+    font-size: 13px;
+    border: none;
+    margin-top: 10px;
+
+}
+
+
+
+
+.input-container {
+    position: relative;
+    width: 100%;
+  }
+  
+  .input-container svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .input-container input {
+    padding-left: 30px; /* Место для иконки */
+  }
+  
+
+input{
+    color: #101010;
+}
+
+
+

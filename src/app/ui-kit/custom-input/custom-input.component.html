@@ -1,0 +1,8 @@
+<div class="custom-input" [class.disabled]="disabled">
+  <input 
+    [(ngModel)]="value" 
+    (input)="onInputChange($event)" 
+    [disabled]="disabled" 
+    [placeholder]="placeholder" 
+  />
+</div>

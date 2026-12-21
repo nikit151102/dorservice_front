@@ -1,0 +1,18 @@
+services:
+
+  frontend:
+    container_name: frontend_dorservice
+    build:
+      context: ./
+      dockerfile: Dockerfile-frontend
+    ports:
+      - 8020:80
+    networks:
+      - dorservice
+    
+  
+networks:
+  dorservice:
+    external: true
+
+    

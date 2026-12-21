@@ -1,0 +1,444 @@
+:host {
+  --menu-primary: #2d4354;
+  --menu-secondary: #3b505f;
+  --menu-white: #ffffff;
+  --menu-text: #2d4354;
+  --menu-muted: #71808b;
+  --menu-border: #dce3e8;
+  --menu-soft: #f2f5f7;
+  display: block;
+  color: var(--menu-text);
+}
+
+/* Основной блок выбора периода */
+.period-selector {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 10px 0;
+  padding: 18px;
+  border: 1px solid var(--menu-border);
+  border-radius: 14px;
+  background: var(--menu-white);
+  box-shadow: 0 5px 18px rgba(45, 67, 84, 0.08);
+  color: var(--menu-text);
+}
+
+.period-selector > *:first-child { margin-top: 0; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: auto;
+  min-width: 130px;
+  margin: 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.form-group label,
+label {
+  display: block;
+  margin: 0 0 2px;
+  color: var(--menu-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-control {
+  box-sizing: border-box;
+  min-height: 40px;
+  min-width: 130px;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid #cbd5dc;
+  border-radius: 8px;
+  background-color: var(--menu-white);
+  color: var(--menu-primary);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.form-control:hover { border-color: var(--menu-secondary); }
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--menu-primary);
+  box-shadow: 0 0 0 3px rgba(45, 67, 84, 0.13);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232d4354' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  cursor: pointer;
+}
+
+.form-control:disabled {
+  background-color: var(--menu-soft);
+  color: #89959e;
+  cursor: not-allowed;
+}
+
+/* Информация о выбранном периоде */
+.period-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 2px;
+  padding: 11px 13px;
+  border: 1px solid #dce5eb;
+  border-left: 4px solid var(--menu-primary);
+  border-radius: 8px;
+  background: var(--menu-soft);
+}
+
+.period-info h4 {
+  margin: 0;
+  color: var(--menu-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.period-info p {
+  margin: 0;
+  color: var(--menu-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Настройки сохранения периода */
+.period-settings-trigger {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--menu-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.period-settings-trigger:hover,
+.period-settings-trigger:focus-visible {
+  outline: none;
+  border-color: #d5dfe6;
+  background: var(--menu-soft);
+  color: var(--menu-primary);
+}
+
+.period-settings-panel {
+  position: absolute;
+  top: 46px;
+  right: 8px;
+  z-index: 10001;
+  width: min(310px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--menu-border);
+  border-radius: 12px;
+  background: var(--menu-white);
+  box-shadow: 0 14px 36px rgba(45, 67, 84, 0.2);
+  color: var(--menu-text);
+  animation: periodModalAppear 0.16s ease-out;
+}
+
+.period-settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  color: var(--menu-primary);
+  font-size: 14px;
+}
+
+.period-settings-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--menu-secondary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.period-settings-close:hover { background: var(--menu-soft); }
+
+.period-settings-check,
+.period-settings-mode label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  color: var(--menu-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.period-settings-check input,
+.period-settings-mode input {
+  margin: 2px 0 0;
+  accent-color: var(--menu-primary);
+}
+
+.period-settings-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #e8edf0;
+}
+
+.period-settings-label {
+  margin-bottom: 2px;
+  color: var(--menu-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.period-settings-mode.is-disabled { opacity: 0.45; }
+
+/* Модальное окно восстановления периода */
+.period-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 40, 51, 0.58);
+  backdrop-filter: blur(4px);
+  animation: periodModalFadeIn 0.18s ease-out;
+}
+
+.period-modal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px;
+  border: 1px solid rgba(220, 227, 232, 0.95);
+  border-radius: 18px;
+  background: var(--menu-white);
+  box-shadow: 0 24px 70px rgba(20, 35, 45, 0.28);
+  text-align: center;
+  animation: periodModalAppear 0.22s ease-out;
+}
+
+.period-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 17px;
+  border-radius: 15px;
+  background: var(--menu-primary);
+  color: var(--menu-white);
+}
+
+.period-modal-icon-arrow { font-size: 30px; line-height: 1; }
+
+.period-modal h2 {
+  margin: 0 0 9px;
+  color: var(--menu-primary);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.period-modal-description {
+  max-width: 340px;
+  margin: 0 auto 20px;
+  color: var(--menu-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.period-modal-saved {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--menu-border);
+  border-radius: 10px;
+  background: var(--menu-soft);
+}
+
+.period-modal-saved-caption { color: var(--menu-muted); font-size: 12px; }
+.period-modal-saved strong { color: var(--menu-primary); font-size: 16px; font-weight: 700; }
+
+.period-modal-actions { display: flex; flex-direction: column; gap: 10px; }
+
+.period-modal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.period-modal-btn:active { transform: translateY(1px); }
+.period-modal-btn-primary { background: var(--menu-primary); color: var(--menu-white); }
+.period-modal-btn-primary:hover { background: var(--menu-secondary); }
+.period-modal-btn-secondary {
+  border-color: #cbd5dc;
+  background: var(--menu-white);
+  color: var(--menu-primary);
+}
+.period-modal-btn-secondary:hover {
+  border-color: var(--menu-secondary);
+  background: var(--menu-soft);
+}
+
+/* Дополнительные элементы меню, если блок списка будет включён */
+.counterparties-list {
+  width: 225px;
+  margin: 10px 0 0 25px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--menu-border);
+  border-radius: 14px;
+  background: var(--menu-white);
+  box-shadow: 0 8px 24px rgba(45, 67, 84, 0.1);
+}
+
+.toggle-visibility-btn {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid var(--menu-border);
+  border-radius: 20px;
+  background: var(--menu-white);
+  color: var(--menu-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45, 67, 84, 0.12);
+  transition: all 0.2s ease;
+}
+
+.toggle-visibility-btn.checked { margin-top: 12px; right: -6px; }
+
+.custom-arrow {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 3px;
+  border-right: 2px solid var(--menu-primary);
+  border-bottom: 2px solid var(--menu-primary);
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.custom-arrow.rotated { transform: rotate(135deg); }
+
+ul {
+  list-style: none;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: calc(100vh - 290px);
+  direction: rtl;
+}
+
+ul::-webkit-scrollbar { width: 8px; }
+ul::-webkit-scrollbar-track { background: var(--menu-soft); border-radius: 8px; }
+ul::-webkit-scrollbar-thumb { background: #aab8c2; border: 2px solid var(--menu-soft); border-radius: 8px; }
+
+li {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--menu-border);
+  border-radius: 10px;
+  background: var(--menu-white);
+  color: var(--menu-primary);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+li:hover {
+  border-color: #aebdc7;
+  background: var(--menu-soft);
+  box-shadow: 0 3px 9px rgba(45, 67, 84, 0.08);
+}
+
+li span.active { color: var(--menu-primary); font-weight: 700; }
+li.disabled { pointer-events: none; background: var(--menu-soft); opacity: 0.55; }
+
+.counterparty-item {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.counterparty-item.disabled { opacity: 0.6; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes periodModalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes periodModalAppear {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .period-selector {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 42px 13px 14px;
+  }
+
+  .form-group,
+  .form-control { width: 100%; min-width: 0; }
+
+  .period-info { align-items: flex-start; flex-direction: column; }
+  .period-modal { padding: 24px 20px; border-radius: 16px; }
+}

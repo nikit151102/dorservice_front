@@ -1,0 +1,71 @@
+<header class="ds-topbar" aria-label="Главная панель DOR Service">
+  <div class="ds-topbar__inner">
+    <div class="ds-topbar__main-row">
+      <div class="ds-brand" aria-label="DOR Service">
+        <!-- <span class="ds-brand__mark">D</span> -->
+        <span class="ds-brand__copy">
+          <strong>ДОРСЕРВИС</strong>
+          <small>Управление процессами</small>
+        </span>
+      </div>
+
+      <nav class="nav-menu ds-topbar__nav" [class.active]="menuActive" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li *ngFor="let item of items" class="nav-item">
+            <button class="nav-button" type="button" (click)="execute(item.commandName || '')"
+              [disabled]="!hasAccess(item.access)" [attr.aria-label]="item.label">
+              <span class="ds-nav-indicator"></span>
+              <span class="ds-nav-label">{{ item.label }}</span>
+              <span *ngIf="shouldShowNotification(item.notifyKey)" class="notification-badge"
+                [ngClass]="getNotificationClass(item.notifyKey)" (mouseenter)="showTooltip(item.notifyKey, $event)"
+                (mouseleave)="hideTooltip()">
+                {{ getNotificationCount(item.notifyKey) }}
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="ds-topbar__metrics" aria-label="Финансовые показатели">
+        <div class="metric" *ngFor="let item of metrics">
+          <span class="metric__label">{{ item.label }}</span>
+          <span class="metric__value" [style.color]="item.color">{{ formatingDataService.formatisNumber(item.value)
+            }}</span>
+        </div>
+      </div>
+
+      <div class="ds-topbar__actions">
+        <!-- <ng-container *ngIf="jwtService.getDecodedToken().email == 1">
+          <app-sessions></app-sessions>
+        </ng-container> -->
+        <button class="control-button refresh" type="button" (click)="refreshReference()" aria-label="Обновить данные"
+          title="Обновить данные">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M23 4v6h-6M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span></span>
+        </button>
+        <button class="control-button exit" type="button" (click)="execute('exit')" title="Выйти из системы">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span></span>
+        </button>
+        <button class="burger-menu" type="button" [class.active]="menuActive" (click)="toggleMenu()"
+          aria-label="Открыть меню" [attr.aria-expanded]="menuActive">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tooltip ds-topbar__tooltip" *ngIf="tooltipVisible" [style.top.px]="tooltipY" [style.left.px]="tooltipX">
+      <p *ngIf="tooltipData?.notDeliveredCount">Непрочитанных: {{ tooltipData?.notDeliveredCount }}</p>
+      <p *ngIf="tooltipData?.needActionCount">Требуется действий: {{ tooltipData?.needActionCount }}</p>
+    </div>
+  </div>
+</header>

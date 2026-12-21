@@ -1,0 +1,9 @@
+<div class="container">
+    <div class="counterparties-list">
+            <app-menu [items]="items" [service]="" (selectTab)="executeReference($event)"></app-menu>
+    </div>
+    
+    <app-reference-book [typeId]="selectReference" *ngIf="selectReference != '146962975'"></app-reference-book>
+    
+    <app-month-tax-ratio-docs *ngIf="selectReference == '146962975'" style="width: 100%;"></app-month-tax-ratio-docs>
+</div>
