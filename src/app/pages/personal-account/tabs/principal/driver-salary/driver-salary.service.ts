@@ -270,7 +270,7 @@ export class DriverSalaryService {
   products: any;
   totalInfo: any;
   totalRecords = 0;
-  totalPages = null;
+  totalPages = 0;
   pageSize = 30;
   currentPage = 0;
 

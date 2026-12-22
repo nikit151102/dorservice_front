@@ -62,22 +62,22 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
   ProductTargetOptions = [];
   currentRole: any;
 
-  selectedMonth: number = new Date().getMonth();
+  selectedMonth: number = new Date().getMonth() + 1;
   selectedYear: number = new Date().getFullYear();
 
   months = [
-    { value: 0, name: 'Январь' },
-    { value: 1, name: 'Февраль' },
-    { value: 2, name: 'Март' },
-    { value: 3, name: 'Апрель' },
-    { value: 4, name: 'Май' },
-    { value: 5, name: 'Июнь' },
-    { value: 6, name: 'Июль' },
-    { value: 7, name: 'Август' },
-    { value: 8, name: 'Сентябрь' },
-    { value: 9, name: 'Октябрь' },
-    { value: 10, name: 'Ноябрь' },
-    { value: 11, name: 'Декабрь' }
+    { value: 12, name: 'Январь' },
+    { value: 12, name: 'Февраль' },
+    { value: 12, name: 'Март' },
+    { value: 12, name: 'Апрель' },
+    { value: 12, name: 'Май' },
+    { value: 12, name: 'Июнь' },
+    { value: 12, name: 'Июль' },
+    { value: 12, name: 'Август' },
+    { value: 12, name: 'Сентябрь' },
+    { value: 12, name: 'Октябрь' },
+    { value: 12, name: 'Ноябрь' },
+    { value: 12, name: 'Декабрь' }
   ];
 
   years: number[] = [];
@@ -119,6 +119,11 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
         field: 'EmployeeType',
         values: [this.employeeType],
         type: 2
+      },
+      {
+        field: 'IsFired',
+        values: [0],
+        type: 12
       }], sorts: []
     }, {
       headers: new HttpHeaders({
@@ -167,92 +172,69 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
   @ViewChild('dateInput') dateInput!: ElementRef;
 
   showDatePickerWithMonth(event: Event) {
-    event.preventDefault();
     const input = event.target as HTMLInputElement;
-    const selectedMonth = this.invoiceForm.get('selectedMonth')?.value;
-    const currentYear = new Date().getFullYear();
+    const selectedMonth = Number(this.invoiceForm.get('docMonth')?.value);
+    const selectedDate = this.invoiceForm.get('selectedDate')?.value;
 
-    if (selectedMonth) {
-      const defaultDate = new Date(currentYear, selectedMonth, 15);
-      const dateString = defaultDate.toISOString().split('T')[0];
-
-      input.value = dateString;
-
-      setTimeout(() => {
-        if ('showPicker' in HTMLInputElement.prototype) {
-          input.showPicker();
-        } else {
-          input.focus();
-          input.click();
-        }
-        setTimeout(() => {
-          if (!this.invoiceForm.get('selectedYear')?.value) {
-            input.value = '';
-          }
-        }, 100);
-      }, 10);
-    } else {
-      this.showDatePicker(event);
+    // Если дата ещё не выбрана, открываем календарь на выбранном месяце.
+    if (!selectedDate && selectedMonth >= 1 && selectedMonth <= 12) {
+      const year = new Date().getFullYear();
+      input.value = `${year}-${String(selectedMonth).padStart(2, '0')}-15`;
     }
+
+    this.showDatePicker(event);
   }
 
   showDatePicker(event: Event) {
     const input = event.target as HTMLInputElement;
-    setTimeout(() => {
-      if ('showPicker' in HTMLInputElement.prototype) {
+
+    try {
+      if (typeof input.showPicker === 'function') {
         input.showPicker();
       } else {
         input.focus();
-        input.click();
       }
-    }, 0);
-  }
+    } catch (error) {
+      console.warn('Не удалось открыть календарь:', error);
+      input.focus();
+    }
+  } 
 
-  updateDateTime() {
-    // Получаем значения из формы
-    const selectedMonth = this.invoiceForm.get('selectedMonth')?.value;
-    const selectedYear = this.invoiceForm.get('selectedYear')?.value;
-
-    if (selectedMonth === null || selectedYear === null) return;
-
-    // Создаем дату для первого дня выбранного месяца
-    const dateTime = new Date(selectedYear, selectedMonth, 1, 0, 0, 0, 0);
-
-    const formattedDateTime = this.formatDateToISO(dateTime);
+  // dateTime формируется из выбранной календарной даты без UTC-сдвига.
+  updateDateTime(): void {
+    const selectedDate = this.invoiceForm.get('selectedDate')?.value;
 
     this.invoiceForm.patchValue({
-      dateTime: formattedDateTime
-    });
+      dateTime: selectedDate ? `${selectedDate}T00:00:00` : null
+    }, { emitEvent: false });
   }
 
-  onMonthYearChange() {
-    // this.updateDateTime();
-    const DateTime = this.invoiceForm.get('selectedYear')?.value;
-    this.invoiceForm.patchValue({
-      dateTime: DateTime
-    });
+  onDateChange(): void {
+    this.updateDateTime();
   }
 
+  onMonthYearChange(): void {
+    // docMonth передаётся отдельно; изменение месяца не меняет dateTime.
+  }
 
-  // Format date to ISO string without timezone shift
   private formatDateToISO(date: Date): string {
     const year = date.getFullYear();
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const day = date.getDate().toString().padStart(2, '0');
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    const seconds = date.getSeconds().toString().padStart(2, '0');
-
-    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}.000Z`;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}T00:00:00`;
   }
 
 
   initForm(): void {
+    const today = new Date();
+    const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
     this.invoiceForm = this.fb.group({
-      // Добавьте эти контролы
-      selectedMonth: [new Date().getMonth()],
-      selectedYear: [new Date().getFullYear()],
-      dateTime: ['', Validators.required],
+      // docMonth отправляется на backend как номер месяца (1-12).
+      docMonth: [today.getMonth() + 1, Validators.required],
+      // selectedDate используется только для date input.
+      selectedDate: [todayString],
+      dateTime: [`${todayString}T00:00:00`, Validators.required],
       directorType: [2],
       amount: [''],
       driverEmployeeId: [''],
@@ -262,8 +244,6 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
     // Подписка на изменения для вычисляемых полей
     this.setupCalculations();
 
-    // Инициализация дат при создании формы
-    this.updateDateTime();
   }
 
 
@@ -456,13 +436,19 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
           if (this.data && this.data.id) {
             data.id = this.data.id
           }
-          delete data.selectedMonth
-          delete data.selectedYear
+          // selectedDate — только поле интерфейса; API получает dateTime и docMonth.
+          delete data.selectedDate;
+          data.docMonth = Number(data.docMonth);
           data.directorType = this.employeeType;
 
           if (this.employeeType == 2) {
             delete data.productTargetId;
           }
+
+          if (data.dateTime) {
+            data.dateTime = data.dateTime.split('T')[0];
+          }
+
           // data.creatorId = localStorage.getItem('VXNlcklk')
           this.driverSalaryService.setDriverSalary(data).subscribe({
             next: (response) => {

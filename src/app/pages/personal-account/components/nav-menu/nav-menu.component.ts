@@ -106,7 +106,9 @@ export class NavMenuComponent implements OnInit, OnDestroy {
       console.log('data', data)
       this.metrics = [
         { label: 'Наличные', value: data.documentMetadata.data.cashBalance, color: '#0f172a' },
-        { label: 'Расчётный счёт', value: data.documentMetadata.data.paymentAccountBalance, color: '#0f172a' }
+        { label: 'Р/с директор', value: data.documentMetadata.data.paymentAccountBalance, color: '#0f172a' },
+        { label: 'Р/c фин. директор', value: data.documentMetadata.data.controllerPaymentAccountBalance, color: '#0f172a' }
+
       ];
       this.cdr.detectChanges();
     })

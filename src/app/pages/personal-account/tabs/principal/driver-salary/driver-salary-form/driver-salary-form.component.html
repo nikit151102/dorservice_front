@@ -45,7 +45,7 @@
 
                         <div>
                             <label for="beginDateTime">Месяц</label>
-                            <select class="modern-select" formControlName="selectedMonth" (change)="onMonthYearChange()"
+                            <select class="modern-select" formControlName="docMonth" (change)="onMonthYearChange()"
                                 name="month">
                                 <option *ngFor="let month of months" [value]="month.value">
                                     {{ month.name }}
@@ -57,8 +57,8 @@
                         </div>
                         <div>
                             <label for="endDateTime">Дата</label>
-                            <input type="date" formControlName="selectedYear" (click)="showDatePickerWithMonth($event)"
-                                (focus)="showDatePickerWithMonth($event)" (change)="onMonthYearChange()" #dateInput>
+                            <input type="date" formControlName="selectedDate" (click)="showDatePickerWithMonth($event)"
+                                (focus)="showDatePickerWithMonth($event)" (change)="onDateChange()" #dateInput>
                             <!-- <select class="modern-select" formControlName="selectedYear" (change)="onMonthYearChange()"
                                 name="year">
                                 <option *ngFor="let year of years" [value]="year">

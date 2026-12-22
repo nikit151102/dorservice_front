@@ -361,8 +361,15 @@ export class DriverSalaryComponent implements OnChanges, OnInit {
         }
 
         this.totalInfo = response.totalInfo;
-        if (response.totalInfo && response.totalInfo?.totalPagesCount) {
-          this.driverSalaryService.totalRecords = response.totalInfo?.totalPagesCount * this.driverSalaryService.pageSize;
+
+        // API возвращает количество страниц внутри totalInfo, а не всегда в корне ответа.
+        const totalPages = response.totalPages ?? response.totalInfo?.totalPagesCount;
+        this.driverSalaryService.totalPages = Number.isFinite(Number(totalPages))
+          ? Number(totalPages)
+          : null;
+
+        if (this.driverSalaryService.totalPages !== null) {
+          this.driverSalaryService.totalRecords = this.driverSalaryService.totalPages * this.driverSalaryService.pageSize;
         }
 
         if (reset || this.driverSalaryService.currentPage === 0) {
@@ -373,7 +380,6 @@ export class DriverSalaryComponent implements OnChanges, OnInit {
 
         this.driverSalaryService.setActiveData(this.invoices);
         this.driverSalaryService.totalInfo = response.totalInfo;
-        this.driverSalaryService.totalPages = response.totalPages;
         this.driverSalaryService.currentPage++;
         this.loading = false;
       },
@@ -411,7 +417,9 @@ export class DriverSalaryComponent implements OnChanges, OnInit {
     const element = event.target;
     const atBottom = element.scrollHeight - element.scrollTop <= element.clientHeight + 50;
 
-    if (atBottom && this.driverSalaryService.totalPages && this.driverSalaryService.currentPage < this.driverSalaryService.totalPages) {
+    const totalPages = this.driverSalaryService.totalPages;
+    if (atBottom && !this.loading && totalPages !== null && totalPages !== undefined
+      && this.driverSalaryService.currentPage < totalPages) {
       this.loadData();
     }
   }

@@ -361,9 +361,13 @@ export class DriverSalaryComponent implements OnChanges, OnInit {
         }
 
         this.totalInfo = response.totalInfo;
-        if (response.totalInfo && response.totalInfo?.totalPagesCount) {
-          this.driverSalaryService.totalRecords = response.totalInfo?.totalPagesCount * this.driverSalaryService.pageSize;
-        }
+        // API returns the page count inside totalInfo.totalPagesCount.
+        // Keep response.totalPages as a fallback for older response formats.
+        const totalPages = response.totalInfo?.totalPagesCount ?? response.totalPages ?? response.totalPagesCount;
+        this.driverSalaryService.totalPages = Number.isFinite(Number(totalPages))
+          ? Number(totalPages)
+          : 0;
+        this.driverSalaryService.totalRecords = Number(response.totalInfo?.totalCount ?? 0);
 
         if (reset || this.driverSalaryService.currentPage === 0) {
           this.invoices = newInvoices;
@@ -373,7 +377,6 @@ export class DriverSalaryComponent implements OnChanges, OnInit {
 
         this.driverSalaryService.setActiveData(this.invoices);
         this.driverSalaryService.totalInfo = response.totalInfo;
-        this.driverSalaryService.totalPages = response.totalPages;
         this.driverSalaryService.currentPage++;
         this.loading = false;
       },
@@ -411,7 +414,11 @@ export class DriverSalaryComponent implements OnChanges, OnInit {
     const element = event.target;
     const atBottom = element.scrollHeight - element.scrollTop <= element.clientHeight + 50;
 
-    if (atBottom && this.driverSalaryService.totalPages && this.driverSalaryService.currentPage < this.driverSalaryService.totalPages) {
+    if (
+      atBottom &&
+      !this.loading &&
+      this.driverSalaryService.currentPage < (this.driverSalaryService.totalPages ?? 0)
+    ) {
       this.loadData();
     }
   }

@@ -107,6 +107,11 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
         field: 'EmployeeType',
         values: [this.employeeType],
         type: 2
+      },
+      {
+        field: 'IsFired',
+        values: [0],
+        type: 12
       }], sorts: []
     }, {
       headers: new HttpHeaders({

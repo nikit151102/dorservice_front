@@ -1379,7 +1379,7 @@ textarea:focus-visible {
 .app-dialog-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 10000;
+  z-index: 999;
   display: grid;
   place-items: center;
   overflow: auto;
@@ -1662,7 +1662,6 @@ app-nav-menu {
 .ds-topbar__inner {
   width: min(100%, 1760px);
   margin: 0 auto;
-  padding: 10px clamp(14px, 2.8vw, 42px) 0;
 }
 
 .ds-topbar__main-row {
