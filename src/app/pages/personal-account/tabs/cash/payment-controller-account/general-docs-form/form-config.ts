@@ -114,7 +114,7 @@ function handleSaveAndSend(model: any, dependencies: any, send: boolean, sendClo
         type: 1,
         docPaymentType: 5,
         director2Type: 5,
-        antonCashType: 7,
+        antonCashType: 9,
         status: 5,
         manufacturer: model.manufacturer,
         productList: [{

@@ -105,7 +105,7 @@ export class PaymentFormComponent implements OnInit {
       docPaymentType: 5,
       director2Type: 4,
       status: 5,
-      antonCashType: 7,
+      antonCashType: 9,
       productList: [{
         // productTargetId: this.productTarget?.id || '',
         quantity: 1,

@@ -118,7 +118,7 @@ export class PaymentFormComponent implements OnInit {
 
     this.invoicePaymentService.setPayment({
       queryDto: {
-        filters: [{ "field": "DocPaymentType", "values": [4], "type": 1 }, { "field": "antonCashType", "values": [6], "type": 1 }, { "field": "Director2Type", "values": [1, 2, 3, 4, 5], "type": 1 }],
+        filters: [{ "field": "DocPaymentType", "values": [4], "type": 1 }, { "field": "antonCashType", "values": [8], "type": 1 }, { "field": "Director2Type", "values": [1, 2, 3, 4, 5], "type": 1 }],
         sorts: []
       },
       entityDto: data
