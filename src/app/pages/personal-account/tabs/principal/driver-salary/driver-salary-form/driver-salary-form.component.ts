@@ -66,17 +66,17 @@ export class DriverSalaryFormComponent implements OnInit, OnChanges {
   selectedYear: number = new Date().getFullYear();
 
   months = [
-    { value: 12, name: 'Январь' },
-    { value: 12, name: 'Февраль' },
-    { value: 12, name: 'Март' },
-    { value: 12, name: 'Апрель' },
-    { value: 12, name: 'Май' },
-    { value: 12, name: 'Июнь' },
-    { value: 12, name: 'Июль' },
-    { value: 12, name: 'Август' },
-    { value: 12, name: 'Сентябрь' },
-    { value: 12, name: 'Октябрь' },
-    { value: 12, name: 'Ноябрь' },
+    { value: 1, name: 'Январь' },
+    { value: 2, name: 'Февраль' },
+    { value: 3, name: 'Март' },
+    { value: 4, name: 'Апрель' },
+    { value: 5, name: 'Май' },
+    { value: 6, name: 'Июнь' },
+    { value: 7, name: 'Июль' },
+    { value: 8, name: 'Август' },
+    { value: 9, name: 'Сентябрь' },
+    { value: 10, name: 'Октябрь' },
+    { value: 11, name: 'Ноябрь' },
     { value: 12, name: 'Декабрь' }
   ];
 
