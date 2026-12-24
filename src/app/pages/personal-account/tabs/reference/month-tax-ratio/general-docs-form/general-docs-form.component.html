@@ -27,8 +27,8 @@
                                     </option>
                                 </select>
                                 <small
-                                    *ngIf="invoiceForm.get('beginDateTime')?.touched && invoiceForm.get('beginDateTime')?.invalid"
-                                   >Это поле обязательно</small>
+                                    *ngIf="invoiceForm.get('beginDateTime')?.touched && invoiceForm.get('beginDateTime')?.invalid">Это
+                                    поле обязательно</small>
                             </div>
                         </div>
 
@@ -42,16 +42,16 @@
                                 <app-custom-input-number formControlName="logisticsCash" [min]="0">
                                 </app-custom-input-number>
                                 <small
-                                    *ngIf="invoiceForm.get('logisticsCash')?.touched && invoiceForm.get('logisticsCash')?.invalid"
-                                   >Некорректное значение</small>
+                                    *ngIf="invoiceForm.get('logisticsCash')?.touched && invoiceForm.get('logisticsCash')?.invalid">Некорректное
+                                    значение</small>
                             </div>
                             <div>
                                 <label for="logisticsNoNds">Без НДС</label>
                                 <app-custom-input-number formControlName="logisticsNoNds" [min]="0">
                                 </app-custom-input-number>
                                 <small
-                                    *ngIf="invoiceForm.get('logisticsNoNds')?.touched && invoiceForm.get('logisticsNoNds')?.invalid"
-                                   >Некорректное значение</small>
+                                    *ngIf="invoiceForm.get('logisticsNoNds')?.touched && invoiceForm.get('logisticsNoNds')?.invalid">Некорректное
+                                    значение</small>
                             </div>
                         </div>
                         <div>
@@ -63,18 +63,41 @@
                                 <app-custom-input-number formControlName="repaitsCash" [min]="0">
                                 </app-custom-input-number>
                                 <small
-                                    *ngIf="invoiceForm.get('repaitsCash')?.touched && invoiceForm.get('repaitsCash')?.invalid"
-                                   >Некорректное значение</small>
+                                    *ngIf="invoiceForm.get('repaitsCash')?.touched && invoiceForm.get('repaitsCash')?.invalid">Некорректное
+                                    значение</small>
                             </div>
                             <div>
                                 <label for="repaitsNoNds">Без НДС</label>
                                 <app-custom-input-number formControlName="repaitsNoNds" [min]="0">
                                 </app-custom-input-number>
                                 <small
-                                    *ngIf="invoiceForm.get('repaitsNoNds')?.touched && invoiceForm.get('repaitsNoNds')?.invalid"
-                                   >Некорректное значение</small>
+                                    *ngIf="invoiceForm.get('repaitsNoNds')?.touched && invoiceForm.get('repaitsNoNds')?.invalid">Некорректное
+                                    значение</small>
                             </div>
                         </div>
+
+                        <div>
+                            <h4>Гараж</h4>
+                        </div>
+                        <div class="odometer-block">
+                            <div>
+                                <label for="garageCash">Нал</label>
+                                <app-custom-input-number formControlName="garageCash" [min]="0">
+                                </app-custom-input-number>
+                                <small
+                                    *ngIf="invoiceForm.get('garageCash')?.touched && invoiceForm.get('garageCash')?.invalid">Некорректное
+                                    значение</small>
+                            </div>
+                            <div>
+                                <label for="garageNoNds">Без НДС</label>
+                                <app-custom-input-number formControlName="garageNoNds" [min]="0">
+                                </app-custom-input-number>
+                                <small
+                                    *ngIf="invoiceForm.get('garageNoNds')?.touched && invoiceForm.get('garageNoNds')?.invalid">Некорректное
+                                    значение</small>
+                            </div>
+                        </div>
+
                         <div class="odometer-block">
                             <div>
                                 <div>
@@ -86,8 +109,8 @@
                                         <app-custom-input-number formControlName="officeSalaryCash" [min]="0">
                                         </app-custom-input-number>
                                         <small
-                                            *ngIf="invoiceForm.get('officeSalaryCash')?.touched && invoiceForm.get('officeSalaryCash')?.invalid"
-                                           >Некорректное значение</small>
+                                            *ngIf="invoiceForm.get('officeSalaryCash')?.touched && invoiceForm.get('officeSalaryCash')?.invalid">Некорректное
+                                            значение</small>
                                     </div>
                                 </div>
                             </div>
@@ -101,8 +124,8 @@
                                         <app-custom-input-number formControlName="driversSalaryCash" [min]="0">
                                         </app-custom-input-number>
                                         <small
-                                            *ngIf="invoiceForm.get('driversSalaryCash')?.touched && invoiceForm.get('driversSalaryCash')?.invalid"
-                                           >Некорректное значение</small>
+                                            *ngIf="invoiceForm.get('driversSalaryCash')?.touched && invoiceForm.get('driversSalaryCash')?.invalid">Некорректное
+                                            значение</small>
                                     </div>
                                 </div>
                             </div>
@@ -119,8 +142,8 @@
                                         <app-custom-input-number formControlName="platonNoNds" [min]="0">
                                         </app-custom-input-number>
                                         <small
-                                            *ngIf="invoiceForm.get('platonNoNds')?.touched && invoiceForm.get('platonNoNds')?.invalid"
-                                           >Некорректное значение</small>
+                                            *ngIf="invoiceForm.get('platonNoNds')?.touched && invoiceForm.get('platonNoNds')?.invalid">Некорректное
+                                            значение</small>
                                     </div>
                                 </div>
                             </div>
@@ -134,8 +157,8 @@
                                         <app-custom-input-number formControlName="taxesNoNds" [min]="0">
                                         </app-custom-input-number>
                                         <small
-                                            *ngIf="invoiceForm.get('taxesNoNds')?.touched && invoiceForm.get('taxesNoNds')?.invalid"
-                                           >Некорректное значение</small>
+                                            *ngIf="invoiceForm.get('taxesNoNds')?.touched && invoiceForm.get('taxesNoNds')?.invalid">Некорректное
+                                            значение</small>
                                     </div>
                                 </div>
                             </div>
@@ -146,10 +169,10 @@
             </div>
             <app-dialog-footer>
                 <ng-container *ngIf="newDoc">
-                    <button appButton [label]="'Черновик'" *ngIf="currentRole != 1"
-                        (click)="saveAndSendInvoice()">
+                    <button appButton [label]="'Черновик'" *ngIf="currentRole != 1" (click)="saveAndSendInvoice()">
                     </button>
-                    <button appButton [label]="currentRole == 1 ? 'Сохранить' : 'Сохранить и отправить'" (click)="saveAndSendInvoice()">
+                    <button appButton [label]="currentRole == 1 ? 'Сохранить' : 'Сохранить и отправить'"
+                        (click)="saveAndSendInvoice()">
                     </button>
                 </ng-container>
                 <ng-container *ngIf="!newDoc">
